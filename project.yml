@@ -1,0 +1,39 @@
+name: CouplePoC
+options:
+  bundleIdPrefix: com.ume
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+targets:
+  CouplePoC:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Sources/CouplePoCApp.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ume.couplepoc
+        PRODUCT_NAME: CouplePoC
+        INFOPLIST_FILE: Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        # 未署名IPAを作るため、署名はビルド時に無効化する（workflow側でも指定）。
+        # 実際の署名はSideStoreが無料Apple IDで行う。
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+
+schemes:
+  CouplePoC:
+    build:
+      targets:
+        CouplePoC: all
+    run:
+      config: Debug
+    archive:
+      config: Release
